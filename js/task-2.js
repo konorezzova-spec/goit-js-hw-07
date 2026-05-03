@@ -62,7 +62,6 @@ galleryItem.forEach(item => {
 const galleryImgs = document.querySelectorAll('.gallery img');
 
 galleryImgs.forEach(item => {
-  item.style.width = '100%';
   item.style.display = 'block';
   item.style.width = '100%';
   item.style.height = '100%';
