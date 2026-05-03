@@ -32,3 +32,39 @@ const images = [
 // Ти можеш створити й додати HTML-елементи, використовуючи document.createElement() і elem.append() або шаблонні рядки і elem.insertAdjacentHTML().
 // Усі елементи галереї повинні додаватися в DOM за одну операцію додавання.
 // Додай мінімальне оформлення галереї флексбоксами через CSS класи.
+
+'use strict';
+
+const galleryList = document.querySelector('.gallery');
+
+const galleryItems = images
+  .map(image => {
+  return `<li><img src="${image.url}" alt="${image.alt}"></li>`;
+  })
+  .join('');
+galleryList.insertAdjacentHTML('beforeend', galleryItems);
+
+galleryList.style.display = 'flex';
+galleryList.style.flexWrap = 'wrap';
+galleryList.style.rowGap = '48px';
+galleryList.style.columnGap = '24px';
+
+const galleryItem = document.querySelectorAll('.gallery li');
+
+galleryItem.forEach(item => {
+  item.style.listStyleType = 'none';
+  item.style.margin = 0;
+  item.style.paddingLeft = 0;
+  item.style.width = 'calc((100% - 24px * 2) / 3)';
+});
+
+const galleryImgs = document.querySelectorAll('.gallery img');
+
+galleryImgs.forEach(item => {
+  item.style.width = '100%';
+  item.style.display = 'block';
+  item.style.width = '100%';
+  item.style.height = '100%';
+  item.style.objectFit = 'cover';
+});
+
