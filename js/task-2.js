@@ -48,6 +48,7 @@ galleryList.style.display = 'flex';
 galleryList.style.flexWrap = 'wrap';
 galleryList.style.rowGap = '48px';
 galleryList.style.columnGap = '24px';
+galleryList.style.padding = 0;
 
 const galleryItem = document.querySelectorAll('.gallery li');
 
